@@ -9,5 +9,5 @@
 - [ ] 02. Harnessing the power of large language models
 
 ## 参考文献
-- 原书代码：ttps://github.com/cxbxmxcx/GPT-Agents
+- 原书代码：https://github.com/cxbxmxcx/GPT-Agents
 - [硅基流动技术文档](https://docs.siliconflow.cn/cn/userguide/capabilities/text-generation#6-%E5%BA%94%E7%94%A8%E6%A1%88%E4%BE%8B)
