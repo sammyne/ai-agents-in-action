@@ -2,13 +2,7 @@ from crewai import Agent, Crew, Process, Task, LLM
 
 from config import Config
 
-import litellm._logging
-
-litellm._logging.set_verbose = True
-
-c = Config()
-llm = c.new_crewai_llm()
-embeder = c.new_crewai_embeder()
+llm = Config().new_crewai_llm()
 
 # Creating a senior researcher agent with memory and verbose mode
 joke_researcher = Agent(
@@ -24,7 +18,6 @@ joke_researcher = Agent(
     allow_delegation=True,
     llm=llm,
     function_calling_llm=llm,
-    embedder=embeder,
 )
 
 # Creating a writer agent with custom tools and delegation capability
@@ -40,7 +33,6 @@ joke_writer = Agent(
     allow_delegation=False,
     llm=llm,
     function_calling_llm=llm,
-    embedder=embeder,
 )
 
 # Research task
@@ -69,18 +61,18 @@ write_task = Task(
 )
 
 # Forming the tech-focused crew with some enhanced configurations
+# 关闭 memory 选项，避免还内存功能依赖嵌入模型提供商，导致运行失败的问题。
 crew = Crew(
     agents=[joke_researcher, joke_writer],
     tasks=[research_task, write_task],
     process=Process.sequential,  # Optional: Sequential task execution is default
-    memory=True,
+    # memory=True,
     cache=True,
     max_rpm=100,
     share_crew=True,
     manager_llm=llm,
     function_calling_llm=llm,
     chat_llm=llm,
-    embedder=embeder,
     # tracing=True,
 )
 
